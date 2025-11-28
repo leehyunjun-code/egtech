@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>오시는 길 - 이지테크</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Malgun Gothic', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #fff;
+        }
+
+        /* 헤더 */
+        header {
+            background: #fff;
+            border-bottom: 1px solid #e0e0e0;
+            padding: 1.5rem 0;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #000;
+            text-decoration: none;
+        }
+
+        /* 메인 레이아웃 */
+        .main-container {
+            display: flex;
+            max-width: 1200px;
+            margin: 2rem auto;
+            gap: 2rem;
+            padding: 0 2rem;
+        }
+
+        /* 사이드바 */
+        .sidebar {
+            width: 220px;
+            flex-shrink: 0;
+        }
+
+        .sidebar-section {
+            background: #fafafa;
+            margin-bottom: 1rem;
+            border: 1px solid #e0e0e0;
+        }
+
+        .sidebar-title {
+            background: #333;
+            color: white;
+            padding: 1rem;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .sidebar-content {
+            padding: 1.5rem;
+        }
+
+        .sidebar-content h3 {
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .sidebar-content p {
+            font-size: 0.85rem;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .contact-info {
+            list-style: none;
+        }
+
+        .contact-info li {
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+            color: #666;
+        }
+
+        .contact-info strong {
+            color: #000;
+            font-weight: 600;
+        }
+
+        .sidebar-link {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .sidebar-link:hover .sidebar-content {
+            background: #f0f0f0;
+        }
+
+        .sidebar-section.active {
+            border: 2px solid #333;
+        }
+
+        /* 메인 콘텐츠 */
+        .main-content {
+            flex: 1;
+        }
+
+        .page-title {
+            font-size: 1.5rem;
+            color: #000;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid #c00;
+            font-weight: 600;
+        }
+
+        /* 인삿말 섹션 */
+        .greeting-section {
+            background: #fafafa;
+            border: 1px solid #e0e0e0;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .greeting-section h3 {
+            font-size: 1.3rem;
+            color: #000;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .greeting-section p {
+            font-size: 1.05rem;
+            color: #333;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .greeting-section strong {
+            font-weight: 700;
+            color: #000;
+        }
+
+        /* 명함 섹션 */
+        .card-section {
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .card-section h3 {
+            font-size: 1.1rem;
+            color: #000;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .card-image-wrapper {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .card-image {
+            width: 100%;
+            height: auto;
+            border: 1px solid #e0e0e0;
+            display: block;
+        }
+
+        .print-notice {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 1rem;
+        }
+
+        /* 주소 정보 */
+        .address-box {
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            padding: 1.5rem 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .address-highlight {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #000;
+        }
+
+        /* 지도 섹션 */
+        .map-section {
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            margin-bottom: 2rem;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 500px;
+            background: #f5f5f5;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 3rem;
+            background: #fff;
+            border-top: 2px solid #e0e0e0;
+        }
+
+        .footer-container {
+            display: flex;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .footer-image {
+            width: 200px;
+            flex-shrink: 0;
+        }
+
+        .footer-content {
+            flex: 1;
+            padding-left: 3rem;
+        }
+
+        .footer-content p {
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .footer-container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-image {
+                margin-bottom: 1rem;
+            }
+
+            .footer-content {
+                padding-left: 0;
+            }
+        }
+
+        /* 반응형 */
+        @media (max-width: 768px) {
+            .main-container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+
+            .map-container {
+                height: 350px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 헤더 -->
+    <header>
+        <div class="header-container">
+            <a href="index.html" class="logo">이지테크</a>
+        </div>
+    </header>
+
+    <!-- 메인 컨테이너 -->
+    <div class="main-container">
+        <!-- 사이드바 -->
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <div class="sidebar-title">고객상담실</div>
+                <div class="sidebar-content">
+                    <h3>항상 친절하게 모시겠습니다</h3>
+                    <ul class="contact-info">
+                        <li><strong>H.P</strong> : 010-6296-5488</li>
+                        <li><strong>TEL</strong> : 031-497-0086</li>
+                        <li><strong>FAX</strong> : 031-497-0048</li>
+                    </ul>
+                </div>
+            </div>
+
+            <a href="contact.html" class="sidebar-link">
+                <div class="sidebar-section">
+                    <div class="sidebar-title">온라인문의</div>
+                    <div class="sidebar-content">
+                        <p>온라인으로 편리하게 문의하세요</p>
+                    </div>
+                </div>
+            </a>
+
+            <a href="location.html" class="sidebar-link">
+                <div class="sidebar-section active">
+                    <div class="sidebar-title">오시는 길</div>
+                    <div class="sidebar-content">
+                        <p>찾아오시는 길을 안내해드립니다</p>
+                    </div>
+                </div>
+            </a>
+        </aside>
+
+        <!-- 메인 콘텐츠 -->
+        <main class="main-content">
+            <h1 class="page-title">오시는 길</h1>
+
+            <!-- 인삿말 -->
+            <section class="greeting-section">
+                <h3><strong>안녕하십니까? 이지테크의 홈페이지를 방문해 주셔서 감사합니다.</strong></h3>
+                
+                <p>이지테크는 <strong>O2 Sensor, 온도제어 Panel, 변성로, 침탄로, 가열로, 전기안전관리<br>자동제어 Panel, 비례제어밸브</strong> 등 열처리 및 전기 안전관리를 전문으로 하는 업체입니다.</p>
+                
+                <p>저희 회사는 투명하고 합리적인 내실기업의 기반을 견고히 다져가는 건실한 기업입니다.</p>
+                
+                <p>21세기는 무한경쟁의 시대이며 무한한 가능성과 책임을 부여하는 시대입니다.</p>
+                
+                <p>또한 고객의 요구는 빠르고 다양하게 변화하고 있습니다.</p>
+                
+                <p>이에 능동적으로 대응하기 위해 끊임없는 품질개선 및 기술개발에 과감한 투자를 아끼지<br>않고 있으며 전직원이 땀흘리고 있습니다.</p>
+                
+                <p>고객이 만족할 수 있는 최고의 제품을 공급하는 기업이 될것을 약속드립니다.</p>
+            </section>
+
+            <!-- 명함 이미지 -->
+            <section class="card-section">
+                <div class="card-image-wrapper">
+                    <img src="명함.png" alt="이지테크 명함" class="card-image">
+                </div>
+            </section>
+
+            <!-- 주소 정보 -->
+            <section class="address-box">
+                <div class="address-highlight">
+                    경기도 시흥시 정왕동 1288-2 동우디지털파크B동 401호
+                </div>
+            </section>
+
+            <!-- 지도 -->
+            <section class="map-section">
+                <div id="map" class="map-container"></div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <img src="footer.png" alt="이지테크 로고" class="footer-image">
+            <div class="footer-content">
+                <p><strong>경기도 시흥시 정왕동 1288-2 동우디지털파크 B동 401호 &nbsp; Tel. 031-497-0086 &nbsp; Fax. 031-497-0048</strong></p>
+                <p><strong>사업자등록번호 : 134-19-49462 &nbsp; 대표 : 현길환 &nbsp; E-mail. hgh310@naver.com</strong></p>
+                <p><strong>Copyright (C) E.G. Tech. All Right Reserved.</strong></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 카카오맵 API -->
+    <script type="text/javascript" src="//dapi.kakao.com/v2/maps/sdk.js?appkey=ecb6f0ad15a6499e8c0e12c06aa3d04a&autoload=false"></script>
+    <script>
+        // 페이지 로드 후 지도 초기화
+        window.addEventListener('load', function() {
+            if (window.kakao && window.kakao.maps) {
+                kakao.maps.load(function() {
+                    var container = document.getElementById('map');
+                    var options = {
+                        center: new kakao.maps.LatLng(37.329828, 126.736625),
+                        level: 5
+                    };
+
+                    var map = new kakao.maps.Map(container, options);
+
+                    // 마커 생성
+                    var markerPosition = new kakao.maps.LatLng(37.329828, 126.736625);
+                    var marker = new kakao.maps.Marker({
+                        position: markerPosition
+                    });
+                    marker.setMap(map);
+
+                    // 인포윈도우 생성
+                    var infowindow = new kakao.maps.InfoWindow({
+                        content: '<div style="padding:10px; min-width:180px;"><div style="font-weight:bold; font-size:14px; margin-bottom:5px;">이지테크</div><div style="text-align:center;"><a href="https://map.kakao.com/link/map/이지테크,37.329828,126.736625" target="_blank" style="display:inline-block; padding:5px 12px; background:#555; color:white; text-decoration:none; font-size:12px; border-radius:3px;">큰 지도 보기</a></div></div>'
+                    });
+                    infowindow.open(map, marker);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
